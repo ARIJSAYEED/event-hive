@@ -1,16 +1,13 @@
-import { Router, type Request, type Response } from "express";
+import { Router } from "express";
+import { userController } from "./user.controller";
 
 const router = Router();
 
-router.get("/", (req: Request, res: Response) => {
+// post method
+router.post("/", userController.createUser);
 
-  const body = req.body;
+// get method => all
+router.get("/", userController.getAllUser);
 
-  console.log(body);
-  res.status(200).json({
-    success: true,
-    message: "User created successfully!",
-  });
-});
 
 export const userRouter = router;
