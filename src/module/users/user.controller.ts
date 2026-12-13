@@ -37,4 +37,37 @@ const getAllUser = async (req: Request, res: Response) => {
     });
   }
 };
-export const userController = { createUser, getAllUser };
+
+const updateUser = async (req: Request, res: Response) => {
+  const { id } = req.params;
+  // console.log(id);
+};
+
+const deleteUser = async (req: Request, res: Response) => {
+  try {
+    const result = await userService.deleteUserFromDB(req.params.id as string);
+
+    if (result.rowCount === 0) {
+      res.status(404).json({
+        success: false,
+        message: "User not found!!",
+      });
+    }
+    res.status(201).json({
+      success: true,
+      message: "User Deleted successfully!",
+    });
+  } catch (error: any) {
+    res.status(500).json({
+      success: false,
+      message: error?.message,
+      error: error,
+    });
+  }
+};
+export const userController = {
+  createUser,
+  getAllUser,
+  updateUser,
+  deleteUser,
+};

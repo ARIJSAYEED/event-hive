@@ -1,7 +1,6 @@
 import { pool } from "../../db/index";
 import type { IUser } from "./user.interface";
 
-
 const createUserIntoDB = async (payload: IUser) => {
   const { name, email, password } = payload;
 
@@ -25,4 +24,18 @@ const getAllUserFromDB = async () => {
   return result;
 };
 
-export const userService = { createUserIntoDB, getAllUserFromDB };
+const deleteUserFromDB = async (id: string) => {
+  const result = await pool.query(
+    `
+    DELETE FROM users WHERE id=$1
+    `,
+    [id],
+  );
+  return result;
+};
+
+export const userService = {
+  createUserIntoDB,
+  getAllUserFromDB,
+  deleteUserFromDB,
+};
