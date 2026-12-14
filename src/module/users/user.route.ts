@@ -13,6 +13,6 @@ router.get("/", userController.getAllUser);
 router.put("/:id", userController.updateUser);
 
 // delete method
-router.delete("/:id",userController.deleteUser)
+router.delete("/:id", userController.deleteUser);
 
 export const userRouter = router;
