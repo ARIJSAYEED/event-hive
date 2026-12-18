@@ -5,6 +5,7 @@ import express, {
 } from "express";
 import { userRouter } from "./module/users/user.route";
 import "dotenv/config";
+import { authRouter } from "./module/auth/auth.route";
 
 const app: Application = express();
 
@@ -12,11 +13,14 @@ const app: Application = express();
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
+// auth-routes
+app.use("/api/v1/auth",authRouter)
+
 // user-routes
 app.use("/api/v1/users", userRouter);
 
 app.get("/", (req: Request, res: Response) => {
-  console.log(res);
+  // console.log("from root", res);
   res.status(200).json({
     success: true,
     message: "Let's begin with the assignment!",

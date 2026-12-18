@@ -1,8 +1,10 @@
 import { pool } from "../../db/index";
 import type { IUser } from "./user.interface";
+import bcrypt from "bcryptjs";
 
 const createUserIntoDB = async (payload: IUser) => {
   const { name, email, password } = payload;
+  const hashPassword = await bcrypt.hash(password, 10);
 
   const result = await pool.query(
     `
@@ -10,7 +12,7 @@ const createUserIntoDB = async (payload: IUser) => {
         VALUES ($1, $2, $3) 
         RETURNING *
         `,
-    [name, email, password],
+    [name, email, hashPassword],
   );
   return result;
 };
@@ -31,8 +33,8 @@ const updateUserInDB = async (payload: any, id: string) => {
     `
     UPDATE users
     SET
-    name = COALESCE($1,name),
-    password = COALESCE($2,password),
+    name = COALESCE($1, name),
+    password = COALESCE($2, password),
     role = COALESCE($3, role),
     updated_at = NOW()
 
