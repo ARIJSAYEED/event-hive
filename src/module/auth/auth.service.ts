@@ -20,7 +20,7 @@ const loginUserIntoDB = async (payload: loginUser) => {
   if (!matchPasssword) {
     throw new Error("Incorrect Password!");
   }
-
+  delete user.rows[0].password;
   return user.rows[0];
 };
 

@@ -26,7 +26,7 @@ const getAllUser = async (req: Request, res: Response) => {
 
     res.status(201).json({
       success: true,
-      message: "User retrived successfully!",
+      message: `${result.rowCount} User found`,
       data: result?.rows,
     });
   } catch (error: any) {

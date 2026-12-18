@@ -1,0 +1,6 @@
+Method: GET | URL : /api/v1/users | Date : 2026-12-18T17:42:20.613Z
+Method: GET | URL : /api/v1/users | Date : 2026-12-18T17:44:22.138Z
+Method: GET | URL : /api/v1/users | Date : 2026-12-18T17:44:30.411Z
+Method: POST | URL : /api/v1/auth/login | Date : 2026-12-18T17:45:04.344Z
+Method: POST | URL : /api/v1/auth/login | Date : 2026-12-18T17:49:34.826Z
+Method: GET | URL : /api/v1/users | Date : 2026-12-18T17:49:40.587Z

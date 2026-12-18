@@ -6,6 +6,7 @@ import express, {
 import { userRouter } from "./module/users/user.route";
 import "dotenv/config";
 import { authRouter } from "./module/auth/auth.route";
+import logger from "./middleware/logger";
 
 const app: Application = express();
 
@@ -13,8 +14,11 @@ const app: Application = express();
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
+// custom-middlewares
+app.use(logger);
+
 // auth-routes
-app.use("/api/v1/auth",authRouter)
+app.use("/api/v1/auth", authRouter);
 
 // user-routes
 app.use("/api/v1/users", userRouter);
