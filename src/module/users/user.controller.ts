@@ -24,10 +24,31 @@ const getAllUser = async (req: Request, res: Response) => {
   try {
     const result = await userService.getAllUserFromDB();
 
+    console.log("this is req.user from get all user route",req.user);
+
     res.status(201).json({
       success: true,
       message: `${result.rowCount} User found`,
       data: result?.rows,
+    });
+  } catch (error: any) {
+    res.status(500).json({
+      success: false,
+      message: error?.message,
+      error: error,
+    });
+  }
+};
+
+const getSingleUser = async (req: Request, res: Response) => {
+  try {
+    const result = await userService.getSingleUserFromDB(
+      req.params.id as string,
+    );
+    res.status(201).json({
+      success: true,
+      message: `User found successfully!`,
+      data: result?.rows[0],
     });
   } catch (error: any) {
     res.status(500).json({
@@ -44,7 +65,7 @@ const updateUser = async (req: Request, res: Response) => {
       req.body,
       req.params.id as string,
     );
-    console.log(result);
+    // console.log(result);
 
     if (result.rowCount === 0) {
       res.status(404).json({
@@ -93,6 +114,7 @@ const deleteUser = async (req: Request, res: Response) => {
 export const userController = {
   createUser,
   getAllUser,
+  getSingleUser,
   updateUser,
   deleteUser,
 };

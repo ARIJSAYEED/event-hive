@@ -4,9 +4,19 @@ import { authService } from "./auth.service";
 const loginUser = async (req: Request, res: Response) => {
   try {
     const result = await authService.loginUserIntoDB(req.body);
-    res.status(201).json({
+    const { refreshtoken } = result;
+
+    res.cookie("refreshtoken", refreshtoken, {
+      secure: false,
+      httpOnly: true,
+      sameSite: "lax",
+      path: "/",
+      domain: "localhost",
+    });
+
+    res.status(200).json({
       success: true,
-      message: "User LoggedIn successfully!",
+      message: "User Logged in successfully!",
       data: result,
     });
   } catch (error: any) {

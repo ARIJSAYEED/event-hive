@@ -1,10 +1,11 @@
 import bcrypt from "bcryptjs";
 import { pool } from "../../db";
 import type { loginUser } from "./auth.interface";
+import jwt from "jsonwebtoken";
+import config from "../../config";
 
 const loginUserIntoDB = async (payload: loginUser) => {
   const { email, password } = payload;
-  console.log(email, password);
 
   const user = await pool.query(
     `
@@ -12,6 +13,7 @@ const loginUserIntoDB = async (payload: loginUser) => {
     `,
     [email],
   );
+
   if (user.rowCount === 0) {
     throw new Error("Invalid Credentials!");
   }
@@ -20,8 +22,24 @@ const loginUserIntoDB = async (payload: loginUser) => {
   if (!matchPasssword) {
     throw new Error("Incorrect Password!");
   }
+
+  const jwtPayload = {
+    id: user.rows[0].id,
+    name: user.rows[0].name,
+    email: user.rows[0].email,
+    role: user.rows[0].role,
+  };
+
+  const accesstoken = jwt.sign(jwtPayload, config.jwt_secret_key, {
+    expiresIn: "1d",
+  });//
+
+  const refreshtoken = jwt.sign(jwtPayload, config.jwt_refresh_key, {
+    expiresIn: "10d",
+  });
+
   delete user.rows[0].password;
-  return user.rows[0];
+  return { accesstoken, refreshtoken, user: user.rows[0] };
 };
 
 export const authService = {

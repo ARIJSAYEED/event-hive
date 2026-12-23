@@ -27,6 +27,17 @@ const getAllUserFromDB = async () => {
   return result;
 };
 
+const getSingleUserFromDB = async (id: string) => {
+  const result = await pool.query(
+    `
+    SELECT * FROM users WHERE id=$1
+    `,
+    [id],
+  );
+  delete result.rows[0].password;
+  return result;
+};
+
 const updateUserInDB = async (payload: any, id: string) => {
   const { name, password, role } = payload;
 
@@ -60,6 +71,7 @@ const deleteUserFromDB = async (id: string) => {
 export const userService = {
   createUserIntoDB,
   getAllUserFromDB,
+  getSingleUserFromDB,
   deleteUserFromDB,
   updateUserInDB,
 };

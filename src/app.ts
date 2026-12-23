@@ -7,6 +7,7 @@ import { userRouter } from "./module/users/user.route";
 import "dotenv/config";
 import { authRouter } from "./module/auth/auth.route";
 import logger from "./middleware/logger";
+import { eventRouter } from "./module/events/event.route";
 
 const app: Application = express();
 
@@ -22,6 +23,9 @@ app.use("/api/v1/auth", authRouter);
 
 // user-routes
 app.use("/api/v1/users", userRouter);
+
+// event-routes
+app.use("/api/v1/events", eventRouter);
 
 app.get("/", (req: Request, res: Response) => {
   // console.log("from root", res);
