@@ -24,8 +24,6 @@ const getAllUser = async (req: Request, res: Response) => {
   try {
     const result = await userService.getAllUserFromDB();
 
-    console.log("this is req.user from get all user route",req.user);
-
     res.status(201).json({
       success: true,
       message: `${result.rowCount} User found`,

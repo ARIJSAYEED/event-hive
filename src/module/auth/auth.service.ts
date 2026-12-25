@@ -32,7 +32,7 @@ const loginUserIntoDB = async (payload: loginUser) => {
 
   const accesstoken = jwt.sign(jwtPayload, config.jwt_secret_key, {
     expiresIn: "1d",
-  });//
+  }); //
 
   const refreshtoken = jwt.sign(jwtPayload, config.jwt_refresh_key, {
     expiresIn: "10d",

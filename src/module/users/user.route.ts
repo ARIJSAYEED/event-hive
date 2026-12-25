@@ -1,6 +1,7 @@
 import { Router } from "express";
 import { userController } from "./user.controller";
 import auth from "../../middleware/auth";
+import { USER_ROLE } from "../../types";
 
 const router = Router();
 
@@ -8,7 +9,12 @@ const router = Router();
 router.post("/", userController.createUser);
 
 // get method => all
-router.get("/", auth, userController.getAllUser);
+// private route
+router.get(
+  "/",
+  auth(USER_ROLE.admin, USER_ROLE.organizer),
+  userController.getAllUser,
+);
 
 // single get method => all
 router.get("/:id", userController.getSingleUser);

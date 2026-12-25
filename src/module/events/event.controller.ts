@@ -24,7 +24,38 @@ const createEvent = async (req: Request, res: Response) => {
 
 const getAllEvent = async (req: Request, res: Response) => {
   try {
-    console.log(req);
+    const result = await eventServices.getAllEventFromDB();
+    res.status(201).json({
+      success: true,
+      message: `${result.rowCount} events found`,
+      data: result.rows,
+    });
+  } catch (error: any) {
+    res.status(500).json({
+      success: false,
+      message: error?.message,
+      error: error,
+    });
+  }
+};
+
+const deleteEvent = async (req: Request, res: Response) => {
+  try {
+    const result = await eventServices.deleteEventFromDB(
+      req.params.id as string,
+    );
+
+    if (result.rowCount === 0) {
+      res.status(404).json({
+        success: false,
+        message: "Event not found!!",
+      });
+    }
+
+    res.status(201).json({
+      success: true,
+      message: `event deleted successfully`,
+    });
   } catch (error: any) {
     res.status(500).json({
       success: false,
@@ -37,4 +68,5 @@ const getAllEvent = async (req: Request, res: Response) => {
 export const eventController = {
   createEvent,
   getAllEvent,
+  deleteEvent,
 };

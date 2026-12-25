@@ -6,6 +6,7 @@ const loginUser = async (req: Request, res: Response) => {
     const result = await authService.loginUserIntoDB(req.body);
     const { refreshtoken } = result;
 
+    // set refresh-token to browser cookie
     res.cookie("refreshtoken", refreshtoken, {
       secure: false,
       httpOnly: true,
@@ -27,6 +28,8 @@ const loginUser = async (req: Request, res: Response) => {
     });
   }
 };
+
+// const generatetoken = async (req: Request, res: Response) => {};
 
 export const authController = {
   loginUser,

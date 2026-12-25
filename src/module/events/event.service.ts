@@ -1,7 +1,8 @@
 import { pool } from "../../db";
+import type { IEvent } from "./event.interface";
 
-const createEventInDB = async (payload: any, user_id: number) => {
-  // console.log("this is from createeventintodb payload", payload, user_id);
+const createEventInDB = async (payload: IEvent, user_id: number) => {
+  // console.log("this is from createEventIntoDB payload", payload, user_id);
   const {
     title,
     description,
@@ -35,4 +36,28 @@ const createEventInDB = async (payload: any, user_id: number) => {
   return result;
 };
 
-export const eventServices = { createEventInDB };
+const getAllEventFromDB = async () => {
+  const result = await pool.query(
+    `
+    SELECT * FROM events;
+    `,
+  );
+  return result;
+};
+
+const deleteEventFromDB = async (id: string) => {
+  const result = await pool.query(
+    `
+    DELETE FROM events
+    WHERE id= $1
+    `,
+    [id],
+  );
+  return result;
+};
+
+export const eventServices = {
+  createEventInDB,
+  getAllEventFromDB,
+  deleteEventFromDB,
+};
