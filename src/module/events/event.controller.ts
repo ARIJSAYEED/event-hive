@@ -39,6 +39,25 @@ const getAllEvent = async (req: Request, res: Response) => {
   }
 };
 
+const getSingleEvent = async (req: Request, res: Response) => {
+  try {
+    const result = await eventServices.getSingleEventFromDB(
+      req.params.id as string,
+    );
+    res.status(201).json({
+      success: true,
+      message: `${result.rowCount} event found`,
+      data: result.rows[0],
+    });
+  } catch (error: any) {
+    res.status(500).json({
+      success: false,
+      message: error?.message,
+      error: error,
+    });
+  }
+};
+
 const deleteEvent = async (req: Request, res: Response) => {
   try {
     const result = await eventServices.deleteEventFromDB(
@@ -69,4 +88,5 @@ export const eventController = {
   createEvent,
   getAllEvent,
   deleteEvent,
+  getSingleEvent,
 };

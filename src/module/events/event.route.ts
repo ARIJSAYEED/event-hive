@@ -12,6 +12,12 @@ router.get(
   eventController.getAllEvent,
 );
 
+router.get(
+  "/:id",
+  auth(USER_ROLE.admin, USER_ROLE.organizer),
+  eventController.getSingleEvent,
+);
+
 // create-events, private route
 router.post(
   "/",
