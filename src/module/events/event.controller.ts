@@ -27,7 +27,7 @@ const getAllEvent = async (req: Request, res: Response) => {
     const result = await eventServices.getAllEventFromDB();
     res.status(201).json({
       success: true,
-      message: `${result.rowCount} events found`,
+      message: `Events retrieved successfully`,
       data: result.rows,
     });
   } catch (error: any) {

@@ -6,7 +6,7 @@ import { USER_ROLE } from "../../types";
 const router = Router();
 
 // post method
-router.post("/", userController.createUser);
+// router.post("/", userController.createUser);
 
 // get method => all
 // private route

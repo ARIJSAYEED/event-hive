@@ -4,6 +4,22 @@ import type { loginUser } from "./auth.interface";
 import jwt from "jsonwebtoken";
 import config from "../../config";
 
+const signupUserIntoDB = async (payload: any) => {
+  const { name, email, password, role } = payload;
+  const hashPassword = await bcrypt.hash(password, 10);
+
+  const result = await pool.query(
+    `
+        INSERT INTO users(name, email, password, role) 
+        VALUES ($1, $2, $3, COALESCE($4, 'attendee')) 
+        RETURNING *
+        `,
+    [name, email, hashPassword, role],
+  );
+  delete result.rows[0].password;
+  return result;
+};
+
 const loginUserIntoDB = async (payload: loginUser) => {
   const { email, password } = payload;
 
@@ -44,4 +60,5 @@ const loginUserIntoDB = async (payload: loginUser) => {
 
 export const authService = {
   loginUserIntoDB,
+  signupUserIntoDB,
 };

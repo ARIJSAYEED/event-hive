@@ -2,21 +2,21 @@ import { pool } from "../../db/index";
 import type { IUser } from "./user.interface";
 import bcrypt from "bcryptjs";
 
-const createUserIntoDB = async (payload: IUser) => {
-  const { name, email, password, role } = payload;
-  const hashPassword = await bcrypt.hash(password, 10);
+// const createUserIntoDB = async (payload: IUser) => {
+//   const { name, email, password, role } = payload;
+//   const hashPassword = await bcrypt.hash(password, 10);
 
-  const result = await pool.query(
-    `
-        INSERT INTO users(name, email, password, role) 
-        VALUES ($1, $2, $3, COALESCE($4, 'attendee')) 
-        RETURNING *
-        `,
-    [name, email, hashPassword, role],
-  );
-  delete result.rows[0].password;
-  return result;
-};
+//   const result = await pool.query(
+//     `
+//         INSERT INTO users(name, email, password, role) 
+//         VALUES ($1, $2, $3, COALESCE($4, 'attendee')) 
+//         RETURNING *
+//         `,
+//     [name, email, hashPassword, role],
+//   );
+//   delete result.rows[0].password;
+//   return result;
+// };
 
 const getAllUserFromDB = async () => {
   const result = pool.query(
@@ -69,7 +69,7 @@ const deleteUserFromDB = async (id: string) => {
 };
 
 export const userService = {
-  createUserIntoDB,
+  // createUserIntoDB,
   getAllUserFromDB,
   getSingleUserFromDB,
   deleteUserFromDB,

@@ -5,23 +5,26 @@ import auth from "../../middleware/auth";
 
 const router = Router();
 
+// book event tickets
 router.post(
   "/",
-  auth(USER_ROLE.admin, USER_ROLE.attendee, USER_ROLE.organizer),
+  auth(USER_ROLE.attendee, USER_ROLE.organizer),
   bookingController.createBooking,
 );
 
-// Method => get all, Protected Route
+// need to fix
+// it was = get all, Protected Route => no need
+// get specific users bookings
 router.get(
   "/",
   auth(USER_ROLE.admin, USER_ROLE.organizer),
   bookingController.getAllBooking,
 );
 
-// router.get("/");
-
-// router.patch("/");
-
-// router.delete("/");
+router.patch(
+  "/:id/cancel",
+  auth(USER_ROLE.attendee, USER_ROLE.organizer),
+  bookingController.cancelBooking,
+);
 
 export const bookingRouter = router;

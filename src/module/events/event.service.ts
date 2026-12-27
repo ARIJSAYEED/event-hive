@@ -57,6 +57,10 @@ const getSingleEventFromDB = async (id: string) => {
 };
 
 const deleteEventFromDB = async (id: string) => {
+
+  // todo = check if the event really belongs to that user
+
+
   const result = await pool.query(
     `
     DELETE FROM events
