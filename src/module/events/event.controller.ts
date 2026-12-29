@@ -58,10 +58,36 @@ const getSingleEvent = async (req: Request, res: Response) => {
   }
 };
 
+const updateEvent = async (req: Request, res: Response) => {
+  try {
+    const user_id = req.user?.rows[0].id;
+    const result = await eventServices.updateEventIntoDB(
+      req.body,
+      req.params.id as string,
+      user_id,
+    );
+
+    res.status(201).json({
+      success: true,
+      message: `Event updated successfully`,
+      data: result.rows[0],
+    });
+  } catch (error: any) {
+    res.status(500).json({
+      success: false,
+      message: error?.message,
+      error: error,
+    });
+  }
+};
+
 const deleteEvent = async (req: Request, res: Response) => {
   try {
+    const user_id = req.user?.rows[0].id;
+
     const result = await eventServices.deleteEventFromDB(
       req.params.id as string,
+      user_id,
     );
 
     if (result.rowCount === 0) {
@@ -87,6 +113,7 @@ const deleteEvent = async (req: Request, res: Response) => {
 export const eventController = {
   createEvent,
   getAllEvent,
-  deleteEvent,
   getSingleEvent,
+  deleteEvent,
+  updateEvent,
 };

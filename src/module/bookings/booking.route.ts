@@ -12,13 +12,11 @@ router.post(
   bookingController.createBooking,
 );
 
-// need to fix
-// it was = get all, Protected Route => no need
 // get specific users bookings
 router.get(
   "/",
-  auth(USER_ROLE.admin, USER_ROLE.organizer),
-  bookingController.getAllBooking,
+  auth(USER_ROLE.attendee, USER_ROLE.organizer),
+  bookingController.getUsersBooking,
 );
 
 router.patch(

@@ -19,12 +19,19 @@ const createBooking = async (req: Request, res: Response) => {
   }
 };
 
-const getAllBooking = async (req: Request, res: Response) => {
+const getUsersBooking = async (req: Request, res: Response) => {
   try {
-    const result = await bookingService.getAllBookingFromDB();
+    const user_id=req.user?.rows[0].id
+
+    // console.log("from getUsersBookin",user_id);
+
+    const result = await bookingService.getUsersBookingFromDB(user_id);
+
+    // console.log(result);
+
     res.status(201).json({
       success: true,
-      message: `${result.rowCount} event found`,
+      message: `${result.rowCount} booking found`,
       data: result.rows,
     });
   } catch (error: any) {
@@ -47,6 +54,7 @@ const cancelBooking = async (req: Request, res: Response) => {
       booking_id as string,
       user_id,
     );
+    console.log(result);
     res.status(201).json({
       success: true,
       message: `Booking cancelled successfully`,
@@ -62,7 +70,7 @@ const cancelBooking = async (req: Request, res: Response) => {
 };
 
 export const bookingController = {
-  getAllBooking,
   createBooking,
+  getUsersBooking,
   cancelBooking,
 };

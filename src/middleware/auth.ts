@@ -37,9 +37,9 @@ const auth = (...roles: Role[]) => {
       }
 
       if (roles.length && !roles.includes(user.rows[0].role)) {
-        return res.status(401).json({
+        return res.status(403).json({
           success: false,
-          message: "You ain't an organizer or admin!",
+          message: "You ain't an organizer!",
         });
       }
 

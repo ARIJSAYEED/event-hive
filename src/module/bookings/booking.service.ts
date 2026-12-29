@@ -12,7 +12,7 @@ const createBookingIntoDB = async (payload: IBooking, user_id: string) => {
     [event_id],
   );
 
-  console.log("from booking service", event.rows[0]);
+  // console.log("from booking service", event.rows[0]);
 
   // 1.check if the event actually exist
   if (!event.rowCount) {
@@ -58,11 +58,15 @@ const createBookingIntoDB = async (payload: IBooking, user_id: string) => {
   return result;
 };
 
-const getAllBookingFromDB = async () => {
+const getUsersBookingFromDB = async (user_id:string) => {
+  console.log("from service",user_id);
   const result = await pool.query(
     `
-  SELECT * FROM bookings
-  `,
+    SELECT * FROM bookings
+    WHERE attendee_id = $1
+    ORDER BY created_at DESC
+    `,
+    [user_id],
   );
   return result;
 };
@@ -106,33 +110,34 @@ const cancelBookingIntoDB = async (
 
   // console.log(fetchedBooking.rows[0].tickets_booked);
 
-  const statusUpdate = await pool.query(
+  const bookingStatusUpdate = await pool.query(
     `
     UPDATE bookings
     SET
     status= 'cancelled',
     updated_at = NOW()
     WHERE id = $1
+    RETURNING *
     `,
     [booking_id],
   );
 
-  const result = await pool.query(
+  const eventSeatUpdate = await pool.query(
     `
     UPDATE events
     SET 
-    available_seats = available_seats + $1
-    
+    available_seats = available_seats + $1,
+    updated_at = NOW()
     WHERE id = $2
     `,
     [fetchedBooking.rows[0].tickets_booked, event_id],
   );
 
-  return result;
+  return bookingStatusUpdate;
 };
 
 export const bookingService = {
   createBookingIntoDB,
-  getAllBookingFromDB,
+  getUsersBookingFromDB,
   cancelBookingIntoDB,
 };

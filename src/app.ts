@@ -3,7 +3,6 @@ import express, {
   type Request,
   type Response,
 } from "express";
-import { userRouter } from "./module/users/user.route";
 import "dotenv/config";
 import { authRouter } from "./module/auth/auth.route";
 import logger from "./middleware/logger";
@@ -21,9 +20,6 @@ app.use(logger);
 
 // auth-routes
 app.use("/api/v1/auth", authRouter);
-
-// user-routes
-app.use("/api/v1/users", userRouter);
 
 // event-routes
 app.use("/api/v1/events", eventRouter);
