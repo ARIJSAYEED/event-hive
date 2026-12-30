@@ -6,6 +6,23 @@ import config from "../../config";
 
 const signupUserIntoDB = async (payload: any) => {
   const { name, email, password, role } = payload;
+
+  const userExist = await pool.query(
+    `
+    SELECT * FROM users
+    WHERE email = $1
+    `,
+    [email],
+  );
+
+  // console.log(userExist);
+
+  if (userExist.rowCount) {
+    const error: any = new Error("email already registered");
+    error.statusCode = 409;
+    throw error;
+  }
+
   const hashPassword = await bcrypt.hash(password, 10);
 
   const result = await pool.query(
@@ -25,18 +42,21 @@ const loginUserIntoDB = async (payload: loginUser) => {
 
   const user = await pool.query(
     `
-    SELECT * FROM users WHERE email=$1
+    SELECT * FROM users 
+    WHERE email = $1
     `,
     [email],
   );
 
-  if (user.rowCount === 0) {
-    throw new Error("Invalid Credentials!");
-  }
+  const isPasswordMatched = await bcrypt.compare(
+    password,
+    user.rows[0].password,
+  );
 
-  const matchPasssword = await bcrypt.compare(password, user.rows[0].password);
-  if (!matchPasssword) {
-    throw new Error("Incorrect Password!");
+  if (!isPasswordMatched || !user.rowCount) {
+    const error: any = new Error("Invalid email or password");
+    error.statusCode = 401;
+    throw error;
   }
 
   const jwtPayload = {

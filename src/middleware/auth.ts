@@ -21,12 +21,13 @@ const auth = (...roles: Role[]) => {
       const decode = jwt.verify(token, config.jwt_secret_key) as JwtPayload;
       const user = await pool.query(
         `
-        SELECT * FROM users WHERE email= $1
+        SELECT * FROM users 
+        WHERE email= $1
         `,
         [decode.email],
       );
 
-      // console.log("this is user info from db", user);
+      // console.log("this is user info from auth middleware", user);
 
       // third => check if the user exists in the database
       if (user.rowCount === 0) {

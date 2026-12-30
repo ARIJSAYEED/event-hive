@@ -12,10 +12,9 @@ const signupUser = async (req: Request, res: Response) => {
       data: result?.rows[0],
     });
   } catch (error: any) {
-    res.status(500).json({
+    res.status(error.statusCode || 400).json({
       success: false,
       message: error?.message,
-      error: error,
     });
   }
 };
@@ -36,14 +35,13 @@ const loginUser = async (req: Request, res: Response) => {
 
     res.status(200).json({
       success: true,
-      message: "User Logged in successfully!",
+      message: "Login successful",
       data: result,
     });
   } catch (error: any) {
-    return res.status(500).json({
+    res.status(error.statusCode || 400).json({
       success: false,
       message: error?.message,
-      error: error,
     });
   }
 };

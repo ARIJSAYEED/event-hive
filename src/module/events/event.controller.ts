@@ -5,8 +5,8 @@ const createEvent = async (req: Request, res: Response) => {
   try {
     // console.log("from event controller",req.body);
     // console.log("from event controller",req?.user?.rows[0].id);
-    const user_id = req?.user?.rows[0].id;
-    const result = await eventServices.createEventInDB(req.body, user_id);
+    const organizer_id = req?.user?.rows[0].id;
+    const result = await eventServices.createEventInDB(req.body, organizer_id);
 
     res.status(201).json({
       success: true,
@@ -50,10 +50,9 @@ const getSingleEvent = async (req: Request, res: Response) => {
       data: result.rows[0],
     });
   } catch (error: any) {
-    res.status(500).json({
+    res.status(error.statusCode || 400).json({
       success: false,
       message: error?.message,
-      error: error,
     });
   }
 };
@@ -90,22 +89,16 @@ const deleteEvent = async (req: Request, res: Response) => {
       user_id,
     );
 
-    if (result.rowCount === 0) {
-      res.status(404).json({
-        success: false,
-        message: "Event not found!!",
-      });
-    }
+    console.log(result);
 
     res.status(201).json({
       success: true,
       message: `event deleted successfully`,
     });
   } catch (error: any) {
-    res.status(500).json({
+    res.status(error.statusCode || 400).json({
       success: false,
       message: error?.message,
-      error: error,
     });
   }
 };
