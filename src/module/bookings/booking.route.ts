@@ -12,7 +12,7 @@ router.post(
   bookingController.createBooking,
 );
 
-// get specific users bookings
+// get specific users all bookings
 router.get(
   "/",
   auth(USER_ROLE.attendee, USER_ROLE.organizer),

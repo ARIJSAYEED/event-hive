@@ -16,12 +16,18 @@ const createBookingIntoDB = async (payload: IBooking, user_id: string) => {
 
   // 1.check if the event actually exist
   if (!event.rowCount) {
-    throw new Error("Event was not found!");
+    const error: any = new Error("Event was not found");
+    error.statusCode = 404;
+    throw error;
   }
 
   // 2.check if the user is organizer of this event or not
   if (event.rows[0].organizer_id === user_id) {
-    throw new Error("you can't book tickets, You are the organizer!");
+    const error: any = new Error(
+      "you can't book tickets, You are the organizer",
+    );
+    error.statusCode = 403;
+    throw error;
   }
 
   // 3.check if the tickets_booked is positive or not
@@ -58,8 +64,10 @@ const createBookingIntoDB = async (payload: IBooking, user_id: string) => {
   return result;
 };
 
-const getUsersBookingFromDB = async (user_id:string) => {
-  console.log("from service",user_id);
+const getUsersBookingFromDB = async (user_id: string) => {
+
+  // console.log("from service", user_id);
+  
   const result = await pool.query(
     `
     SELECT * FROM bookings
@@ -68,6 +76,12 @@ const getUsersBookingFromDB = async (user_id:string) => {
     `,
     [user_id],
   );
+
+  if (result.rowCount === 0) {
+    const error: any = new Error("You haven't booked any tickets");
+    error.statusCode = 404;
+    throw error;
+  }
   return result;
 };
 

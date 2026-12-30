@@ -5,14 +5,14 @@ import { USER_ROLE } from "../../types";
 
 const router = Router();
 
-// create-events, private route
+// create events, private route
 router.post("/", auth(USER_ROLE.organizer), eventController.createEvent);
 
 // get all events
 // need to update
 router.get("/", eventController.getAllEvent);
 
-// single get
+// get singel event
 router.get("/:id", eventController.getSingleEvent);
 
 // update event

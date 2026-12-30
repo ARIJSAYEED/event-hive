@@ -7,21 +7,20 @@ const createBooking = async (req: Request, res: Response) => {
     const result = await bookingService.createBookingIntoDB(req.body, user_id);
     res.status(201).json({
       success: true,
-      message: "ticket booked successfully!",
+      message: "Tickets booked successfully",
       data: result.rows[0],
     });
   } catch (error: any) {
-    res.status(500).json({
+    res.status(error.statusCode || 400).json({
       success: false,
       message: error?.message,
-      error: error,
     });
   }
 };
 
 const getUsersBooking = async (req: Request, res: Response) => {
   try {
-    const user_id=req.user?.rows[0].id
+    const user_id = req.user?.rows[0].id;
 
     // console.log("from getUsersBookin",user_id);
 
@@ -29,16 +28,15 @@ const getUsersBooking = async (req: Request, res: Response) => {
 
     // console.log(result);
 
-    res.status(201).json({
+    res.status(200).json({
       success: true,
-      message: `${result.rowCount} booking found`,
+      message: `Bookings retrieved successfully`,
       data: result.rows,
     });
   } catch (error: any) {
-    res.status(500).json({
+    res.status(error.statusCode || 500).json({
       success: false,
       message: error?.message,
-      error: error,
     });
   }
 };
