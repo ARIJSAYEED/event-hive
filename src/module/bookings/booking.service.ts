@@ -65,9 +65,8 @@ const createBookingIntoDB = async (payload: IBooking, user_id: string) => {
 };
 
 const getUsersBookingFromDB = async (user_id: string) => {
-
   // console.log("from service", user_id);
-  
+
   const result = await pool.query(
     `
     SELECT * FROM bookings
@@ -90,7 +89,6 @@ const cancelBookingIntoDB = async (
   booking_id: string,
   user_id: string,
 ) => {
-  // console.log(event_id, booking_id, user_id);
 
   // check if the booking exists
   const fetchedBooking = await pool.query(
@@ -101,17 +99,19 @@ const cancelBookingIntoDB = async (
     [booking_id, event_id],
   );
 
-  // console.log(fetchedBooking.rows[0]);
-
   if (fetchedBooking.rowCount === 0) {
-    throw new Error("Booking Doesn't exist!");
+    const error: any = new Error("Booking Doesn't exist!");
+    error.statusCode = 404;
+    throw error;
   }
 
   // check if the attendee_id = user_id
   const userAuthenticated = fetchedBooking.rows[0].attendee_id === user_id;
 
   if (!userAuthenticated) {
-    throw new Error("Forbidden Access");
+    const error: any = new Error("Forbidden Access");
+    error.statusCode = 403;
+    throw error;
   }
 
   // check booking status
@@ -119,10 +119,28 @@ const cancelBookingIntoDB = async (
     fetchedBooking.rows[0].status === "confirmed";
 
   if (!bookingStatusAuthenticated) {
-    throw new Error("Booking is already Cancelled!");
+    const error: any = new Error("Booking is already Cancelled");
+    error.statusCode = 409;
+    throw error;
   }
 
-  // console.log(fetchedBooking.rows[0].tickets_booked);
+  // check if the event date has already passed or not
+  const fetchEvent = await pool.query(
+    `
+    SELECT * from events
+    WHERE id = $1
+    `,
+    [event_id],
+  );
+  const now = new Date();
+  const eventDate = fetchEvent.rows[0].date;
+  const istimepassed = eventDate > now;
+
+  if (istimepassed) {
+    const error: any = new Error("Event already passed");
+    error.statusCode = 400;
+    throw error;
+  }
 
   const bookingStatusUpdate = await pool.query(
     `
